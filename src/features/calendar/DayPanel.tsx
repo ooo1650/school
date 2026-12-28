@@ -97,7 +97,7 @@ export function DayPanel({ day, items, loaded, headingRef }: Props) {
   const { t } = useTranslation();
   const dates = useDates();
   return (
-    <section className="rounded-xl border border-slate-200 bg-white">
+    <section className="card">
       <h2
         ref={headingRef}
         aria-live="polite"

@@ -113,7 +113,7 @@ export default function CoverPage() {
         text={t('timetable.coverText')}
         trail={[t('nav.teachingGroup')]}
       />
-      <section className="rounded-xl border border-slate-200 bg-white">
+      <section className="card bleed">
         <div className="grid gap-3 border-b border-slate-200 p-4 sm:grid-cols-2 lg:pr-[25%]">
           <Picker
             label={t('timetable.absentTeacher')}

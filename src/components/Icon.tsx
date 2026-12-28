@@ -15,6 +15,7 @@ const PATHS = {
   briefcase: 'M3 8h18v12H3zM9 8V4h6v4M3 13h18',
   plus: 'M12 5v14M5 12h14',
   check: 'M5 12.5l4.500 4.500L19 7',
+  signOut: 'M14 4H5v16h9M10 12h11M17 8l4 4-4 4',
   more: 'M12 5.500h.01M12 12h.01M12 18.500h.01',
   bell: 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14M16 16l5 5',

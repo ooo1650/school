@@ -59,7 +59,7 @@ export default function PromotionPage() {
   return (
     <>
       <PageHeader title={t('nav.promotion')} text={t('promotion.text')} />
-      <section className="rounded-xl border border-slate-200 bg-white">
+      <section className="card bleed">
         <div className="grid gap-3 border-b border-slate-200 p-4 sm:grid-cols-2 lg:grid-cols-4">
           <Picker
             label={t('promotion.fromYear')}

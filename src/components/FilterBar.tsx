@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Button } from './Button';
 import { Icon } from './Icon';
 import { inputClass, useOptions, type Option, type OptionSource } from './fields';
+import { Sheet } from './Sheet';
 
 export interface FilterDef {
   name: string;
@@ -54,7 +56,6 @@ function FilterSelect({
 export function FilterBar({ search, filters, values, onChange }: Props) {
   const { t } = useTranslation();
   const id = useId();
-  const filtersId = useId();
   const [open, setOpen] = useState(false);
   const active = filters.filter((filter) => values[filter.name]).length;
   const [text, setText] = useState(search ?? '');
@@ -69,48 +70,65 @@ export function FilterBar({ search, filters, values, onChange }: Props) {
     return () => clearTimeout(timer);
   }, [text, search]);
 
+  const selects = filters.map((filter) => (
+    <FilterSelect
+      key={filter.name}
+      filter={filter}
+      value={values[filter.name] ?? ''}
+      onChange={(value) => onChange(filter.name, value)}
+    />
+  ));
+
   return (
     <div
       role="search"
-      className="grid gap-3 border-b border-slate-200 p-4 sm:grid-cols-2 lg:grid-cols-4"
+      className="flex gap-2 border-b border-slate-200 px-4 py-3 sm:grid sm:grid-cols-2 sm:gap-3 sm:py-4 lg:grid-cols-4"
     >
       {search !== undefined && (
-        <div className="flex flex-col gap-1">
-          <label htmlFor={id} className="text-sm font-medium">
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <label htmlFor={id} className="text-sm font-medium max-sm:sr-only">
             {t('table.search')}
           </label>
-          <input
-            id={id}
-            type="search"
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-            className={inputClass}
-          />
+          <div className="relative">
+            <Icon
+              name="search"
+              className="pointer-events-none absolute top-3.5 left-3.5 size-4 text-slate-500"
+            />
+            <input
+              id={id}
+              type="search"
+              enterKeyHint="search"
+              value={text}
+              placeholder={t('table.search')}
+              onChange={(event) => setText(event.target.value)}
+              className={`${inputClass} pl-10 max-sm:border-transparent sm:placeholder:text-transparent max-sm:bg-slate-100`}
+            />
+          </div>
         </div>
       )}
-      {/* On phones the filters wait behind a button, so the records themselves are in view. */}
+      {/* On phones the filters wait in a sheet, so the records themselves are in view. */}
       {filters.length > 0 && (
         <button
           type="button"
-          aria-expanded={open}
-          aria-controls={filtersId}
-          onClick={() => setOpen(!open)}
-          className="flex min-h-11 items-center justify-between rounded-lg px-1 font-medium text-brand-800 sm:hidden"
+          aria-haspopup="dialog"
+          onClick={() => setOpen(true)}
+          className={`flex min-h-11 items-center gap-2 rounded-xl px-3.5 font-medium sm:hidden ${active ? 'bg-brand-100 text-brand-900' : 'bg-slate-100 text-slate-700'}`}
         >
+          <Icon name="settings" className="size-4" />
           {active ? t('table.filtersOn', { count: active }) : t('table.filters')}
-          <Icon name={open ? 'up' : 'down'} />
         </button>
       )}
-      <div id={filtersId} className={`${open ? 'grid gap-3' : 'hidden'} sm:contents`}>
-        {filters.map((filter) => (
-          <FilterSelect
-            key={filter.name}
-            filter={filter}
-            value={values[filter.name] ?? ''}
-            onChange={(value) => onChange(filter.name, value)}
-          />
-        ))}
-      </div>
+      <div className="hidden sm:contents">{selects}</div>
+      {open && (
+        <Sheet title={t('table.filters')} onClose={() => setOpen(false)}>
+          {(close) => (
+            <div className="flex flex-col gap-4 pt-2">
+              {selects}
+              <Button onClick={close}>{t('table.showResults')}</Button>
+            </div>
+          )}
+        </Sheet>
+      )}
     </div>
   );
 }

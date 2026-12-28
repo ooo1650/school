@@ -73,18 +73,21 @@ function QuickActions() {
     .slice(0, 4);
   if (!shown.length) return null;
   return (
-    <ul className="grid flex-1 content-center gap-x-8 sm:grid-cols-2">
+    // A row of app buttons on phones, a list of links beside the label on larger screens.
+    <ul className="grid flex-1 content-center gap-x-8 max-lg:auto-cols-fr max-lg:grid-flow-col max-lg:gap-x-1 lg:grid-cols-2">
       {shown.map((action) => (
-        <li key={action.to} className="border-b border-brand-600">
+        <li key={action.to} className="min-w-0 lg:border-b lg:border-brand-200">
           <Link
             to={action.to}
-            className="group flex min-h-14 items-center gap-3 rounded-md px-2 text-lg leading-tight font-medium outline-white transition-colors duration-100 hover:bg-brand-800"
+            className="group flex items-center rounded-xl font-medium transition-colors duration-100 max-lg:flex-col max-lg:gap-1.5 max-lg:text-center max-lg:text-[0.8125rem] max-lg:leading-4 lg:min-h-16 lg:gap-3 lg:px-2 lg:text-lg lg:leading-tight lg:hover:bg-white/60"
           >
-            <Icon name={action.icon} />
-            <span className="flex-1">{t(action.label)}</span>
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white text-brand-700 transition-transform duration-100 group-active:scale-95 lg:size-10 lg:rounded-xl">
+              <Icon name={action.icon} />
+            </span>
+            <span className="max-lg:w-full max-lg:break-words lg:flex-1">{t(action.label)}</span>
             <Icon
               name="chevron"
-              className="size-4 transition-transform duration-150 ease-enter group-hover:translate-x-1"
+              className="size-4 text-brand-700 transition-transform duration-150 ease-enter group-hover:translate-x-1 max-lg:hidden"
             />
           </Link>
         </li>
@@ -176,12 +179,13 @@ export function DashboardPage() {
   return (
     <>
       <h1 className="sr-only">{t('dashboard.title')}</h1>
-      <BookCover className="mb-6 flex flex-col gap-6 py-6 pr-5 pl-10 [--spine:1.25rem] sm:pr-8 sm:pl-14 lg:flex-row lg:gap-12">
+      <BookCover className="mb-5 flex flex-col gap-4 py-4 pr-3 pl-6 [--spine:0.75rem] lg:mb-6 lg:flex-row lg:gap-12 lg:py-6 lg:pr-8 lg:pl-14 lg:[--spine:1.25rem]">
         <div className="lg:w-[26rem]">
           <BookLabel
             items={[
               [t('dashboard.name'), session.user.full_name],
-              [t('dashboard.school'), session.school?.name ?? t('app.platform')],
+              // Phones already show the school and the role in the title bar.
+              [t('dashboard.school'), session.school?.name ?? t('app.platform'), true],
               [
                 t('dashboard.role'),
                 session.roles.length > 1 ? (
@@ -200,6 +204,7 @@ export function DashboardPage() {
                 ) : (
                   t(`role.${role}`)
                 ),
+                session.roles.length === 1,
               ],
               [t('dashboard.date'), dates.date(today)],
             ]}
@@ -210,27 +215,30 @@ export function DashboardPage() {
       {query.isPending && <LoadingState />}
       {query.isError && <ErrorState error={query.error} onRetry={() => void query.refetch()} />}
       {data && (
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-5 lg:gap-6">
           {drawings.length > 1 && <div className="grid gap-6 lg:grid-cols-2">{drawings}</div>}
           {!!cards?.length && (
-            <dl className="flex flex-wrap gap-x-10 gap-y-5 px-1">
+            <dl className="swipe -mx-4 flex snap-x scroll-px-4 gap-3 px-4 lg:mx-0 lg:flex-wrap lg:gap-x-10 lg:gap-y-5 lg:overflow-visible lg:px-1">
               {cards.map((card) => {
                 const link = LINKS[card.key];
                 const urgent = URGENT.has(card.key) && isPositive(String(card.value));
                 const shown = card.kind === 'money' ? money(String(card.value)) : card.value;
                 return (
-                  <div key={card.key} className="relative flex flex-col-reverse">
+                  <div
+                    key={card.key}
+                    className="relative flex shrink-0 flex-col-reverse justify-end max-lg:card max-lg:min-w-[38%] max-lg:grow max-lg:snap-start max-lg:px-4 max-lg:py-3"
+                  >
                     <dt className={urgent ? 'text-red-800' : 'text-slate-600'}>
                       {t(`card.${card.key}`)}
                     </dt>
                     <dd
-                      className={`font-display text-3xl leading-tight font-bold tabular-nums ${urgent ? 'text-red-700' : ''}`}
+                      className={`font-display text-2xl leading-tight font-bold tabular-nums lg:text-3xl ${urgent ? 'text-red-700' : ''}`}
                     >
                       {link ? (
                         // Stretched over the label too, so there's a big target.
                         <Link
                           to={link}
-                          className="decoration-2 underline-offset-4 after:absolute after:-inset-2 hover:underline"
+                          className="decoration-2 underline-offset-4 after:absolute after:inset-0 lg:after:-inset-2 hover:underline"
                         >
                           {shown}
                         </Link>

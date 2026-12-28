@@ -72,7 +72,7 @@ export function Form<Schema extends z.ZodType<FieldValues, FieldValues>>({
           <FormField key={field.name} {...field} />
         ))}
         {children}
-        <div className="mt-2 flex flex-wrap justify-end gap-3 in-[dialog]:sticky in-[dialog]:bottom-0 in-[dialog]:-mx-5 in-[dialog]:border-t in-[dialog]:border-slate-200 in-[dialog]:bg-white in-[dialog]:px-5 in-[dialog]:pt-3 in-[dialog]:pb-3">
+        <div className="mt-2 flex flex-wrap justify-end gap-3 max-sm:*:grow in-[dialog]:sticky in-[dialog]:bottom-0 in-[dialog]:-mx-5 in-[dialog]:border-t in-[dialog]:border-slate-200 in-[dialog]:bg-white in-[dialog]:px-5 in-[dialog]:pt-3 in-[dialog]:pb-3">
           {onCancel && (
             <Button variant="secondary" onClick={onCancel}>
               {t('action.cancel')}

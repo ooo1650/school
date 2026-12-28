@@ -17,7 +17,7 @@ export function AuthCard({
   }, [title, t]);
   return (
     <main className="flex min-h-dvh items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+      <div className="w-full max-w-md card p-6 sm:p-8">
         <p className="flex items-center gap-2 font-medium text-brand-700">
           <Icon name="school" />
           {t('app.name')}

@@ -54,8 +54,8 @@ export function LoginPage() {
             >
               <BookCover className="min-h-44 pt-8 pb-5 pr-2.5 pl-6 [--spine:0.9rem] sm:min-h-52 sm:pr-5 sm:pl-9">
                 <span className="block max-w-72 rounded-md bg-white p-1.5 text-slate-900">
-                  <span className="block rounded-sm border border-brand-600 px-2 pt-2 pb-3 sm:px-3">
-                    <span className="block border-b border-slate-300 font-display text-lg leading-snug font-bold text-brand-800 sm:text-xl">
+                  <span className="block rounded-sm border border-brand-200 px-2 pt-2 pb-3 sm:px-3">
+                    <span className="block border-b border-slate-200 font-display text-lg leading-snug font-bold text-brand-800 sm:text-xl">
                       {t(`demo.short.${role}`)}
                     </span>
                     <span className="mt-1.5 block text-sm leading-snug text-slate-700">
@@ -72,7 +72,7 @@ export function LoginPage() {
         <summary className="inline-flex min-h-11 items-center rounded font-medium text-brand-800 underline">
           {t('demo.byEmail')}
         </summary>
-        <div className="mt-3 rounded-xl border border-slate-200 bg-white p-6">
+        <div className="mt-3 card p-6">
           <Form
             schema={schema}
             defaultValues={{ email: '', password: '' }}

@@ -70,9 +70,11 @@ export default function InvoicesPage() {
       trail={[t('nav.feesGroup')]}
       endpoint="/invoices/"
       manage="fees.manage"
-      headerActions={
+      mainAction={
         canManage && (
           <FormButton
+            floating
+            size="normal"
             variant="primary"
             label={t('fees.billClass')}
             text={t('fees.billText')}

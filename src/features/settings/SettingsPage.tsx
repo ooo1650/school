@@ -72,7 +72,7 @@ function ModuleSwitches() {
   // Nothing to switch until an optional module is installed.
   if (!query.data?.length) return null;
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5">
+    <section className="card p-5">
       <h2 className="text-lg font-semibold">{t('settings.modules')}</h2>
       <p className="mt-1 text-slate-600">{t('settings.modulesText')}</p>
       {mutation.isError && (
@@ -131,7 +131,7 @@ export function SettingsPage() {
     <>
       <PageHeader title={t('nav.settings')} />
       <div className="flex max-w-3xl flex-col gap-6">
-        <section className="flex flex-col gap-6 rounded-xl border border-slate-200 bg-white p-5">
+        <section className="flex flex-col gap-6 card p-5">
           <ImageUpload label={t('settings.logo')} name="logo" url={logo} onChange={saveLogo} />
           <Form
             schema={schema}

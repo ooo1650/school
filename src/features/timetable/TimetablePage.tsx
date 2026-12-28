@@ -174,7 +174,7 @@ export default function TimetablePage() {
     <>
       <PageHeader title={t('nav.timetable')} trail={[t('nav.teachingGroup')]} />
       {isTeacher && <CoverToday />}
-      <section className="rounded-xl border border-slate-200 bg-white">
+      <section className="card bleed">
         {seesSections && (
           <div className="border-b border-slate-200 p-4 sm:grid sm:grid-cols-3">
             <Picker
@@ -209,14 +209,14 @@ export default function TimetablePage() {
           <>
             {/* One day at a time on phones; the whole week from tablets up. */}
             <div className="md:hidden">
-              <div className="flex gap-1 overflow-x-auto border-b border-slate-200 p-3">
+              <div className="swipe flex gap-1 border-b border-slate-200 px-3 py-2">
                 {days.map((n) => (
                   <button
                     key={n}
                     type="button"
                     aria-pressed={n === shownDay}
                     onClick={() => setDay(n)}
-                    className={`min-h-11 shrink-0 rounded-lg px-3 font-medium ${n === shownDay ? 'bg-brand-700 text-white' : 'bg-slate-100'}`}
+                    className={`min-h-11 min-w-12 flex-1 rounded-xl font-medium ${n === shownDay ? 'bg-brand-700 text-white' : 'text-slate-700 active:bg-slate-100'}`}
                   >
                     {t(`weekday.${n}`).slice(0, 3)}
                   </button>

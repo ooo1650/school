@@ -44,7 +44,7 @@ function Balances() {
   });
   if (!query.data?.length) return null;
   return (
-    <dl className="mb-6 flex flex-wrap gap-x-10 gap-y-4 rounded-xl border border-slate-200 bg-white p-5">
+    <dl className="mb-6 flex flex-wrap gap-x-10 gap-y-4 card p-5">
       {query.data.map((row) => (
         <div key={row.id} className="flex flex-col-reverse">
           <dt className="text-slate-600">{row.name}</dt>

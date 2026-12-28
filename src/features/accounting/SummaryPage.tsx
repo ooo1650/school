@@ -34,7 +34,7 @@ function Side({
   const money = useMoney();
   const most = Math.max(...lines.map((line) => Number(line.amount)), 1);
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5">
+    <section className="card p-5">
       <h2 className="flex flex-wrap items-baseline justify-between gap-2 text-lg font-semibold">
         {title} <span className="tabular-nums">{money(total)}</span>
       </h2>

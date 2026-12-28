@@ -69,7 +69,7 @@ export default function ReportsPage() {
           </div>
         )}
       </PageHeader>
-      <section className="rounded-xl border border-slate-200 bg-white">
+      <section className="card bleed">
         <div className="grid gap-3 border-b border-slate-200 p-4 sm:grid-cols-3">
           <Picker
             label={t('reports.report')}

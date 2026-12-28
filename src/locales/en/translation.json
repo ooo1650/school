@@ -7,8 +7,9 @@
     "main": "Main menu",
     "breadcrumbs": "Breadcrumbs",
     "skip": "Skip to content",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
+    "menu": "Menu",
+    "tabs": "Tabs",
+    "back": "Back",
     "home": "Home",
     "signOut": "Sign out",
     "leaveSchool": "Leave school",
@@ -157,6 +158,7 @@
     "summary_other": "{{count}} records, page {{page}} of {{totalPages}}",
     "clear": "Clear search and filters",
     "filters": "Filters",
+    "showResults": "Show results",
     "filtersOn_one": "Filters ({{count}} on)",
     "filtersOn_other": "Filters ({{count}} on)"
   },
@@ -1060,10 +1062,15 @@
     "deleteText": "“{{title}}” will be removed from your list.",
     "actions": "Actions for {{title}}"
   },
+  "tab": {
+    "loans": "Lending",
+    "activity": "Activity"
+  },
   "demo": {
     "title": "Pick a book to open the school",
     "intro": "Every role has its own view. The people are made up, and anything you change is cleared when you reload.",
     "viewAs": "View as",
+    "viewingAs": "Viewing as {{role}}. Change role",
     "switchHint": "{{role}} (Alt+{{number}})",
     "byEmail": "Sign in with an email instead",
     "short": {

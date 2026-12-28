@@ -24,7 +24,7 @@ export function ConfirmDialog({ title, text, confirmLabel, danger, onConfirm, on
           {errorMessage(mutation.error, t('state.errorText'))}
         </p>
       )}
-      <div className="mt-6 flex justify-end gap-3">
+      <div className="mt-6 flex justify-end gap-3 max-sm:*:grow">
         <Button variant="secondary" onClick={onClose}>
           {t('action.cancel')}
         </Button>

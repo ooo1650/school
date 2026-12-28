@@ -25,7 +25,7 @@ export default function StaffReportPage() {
           run={() => download('/attendance/staff/report/export/', params)}
         />
       </PageHeader>
-      <section className="rounded-xl border border-slate-200 bg-white">
+      <section className="card bleed">
         <div className="border-b border-slate-200 p-4 sm:pr-[65%]">
           <MonthPicker {...month} />
         </div>

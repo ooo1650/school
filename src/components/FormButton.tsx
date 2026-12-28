@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from './Button';
 import { Form } from './Form';
+import { Icon } from './Icon';
 import { Modal } from './Modal';
 import type { FormConfig } from './ResourcePage';
 import { useToast } from './Toast';
@@ -15,6 +16,8 @@ interface Props {
   variant?: 'primary' | 'secondary';
   /** Normal beside a page title, small inside a panel. */
   size?: 'small' | 'normal';
+  /** The page's main action, which floats on phones. */
+  floating?: boolean;
   onSubmit: (body: unknown) => Promise<unknown>;
   /** Message after saving. May use what the server answered. */
   done?: string | ((result: unknown) => string);
@@ -28,6 +31,7 @@ export function FormButton({
   submitLabel,
   variant,
   size = 'small',
+  floating,
   onSubmit,
   done,
 }: Props) {
@@ -39,9 +43,11 @@ export function FormButton({
     <>
       <Button
         small={size === 'small'}
+        floating={floating}
         variant={variant ?? 'secondary'}
         onClick={() => setOpen(true)}
       >
+        {floating && <Icon name="plus" className="size-4" />}
         {label}
       </Button>
       {open && (

@@ -23,6 +23,8 @@ function StudentActions() {
         run={() => download('/students/export/', Object.fromEntries(params))}
       />
       <FormButton
+        floating
+        size="normal"
         variant="primary"
         label={t('students.admit')}
         form={admissionForm(t, today)}

@@ -39,7 +39,7 @@ export function Modal({ title, onClose, children }: Props) {
         event.preventDefault();
         onClose();
       }}
-      className="m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-y-auto rounded-t-2xl bg-white p-0 shadow-xl backdrop:bg-slate-900/50 sm:m-auto sm:w-[36rem] sm:rounded-xl"
+      className="m-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-y-auto rounded-t-3xl bg-white p-0 shadow-xl backdrop:bg-slate-900/35 sm:m-auto sm:w-[36rem] sm:rounded-2xl"
     >
       <header className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-5 py-2">
         <h2 id={titleId} className="font-display text-xl font-semibold">
@@ -54,7 +54,7 @@ export function Modal({ title, onClose, children }: Props) {
           <Icon name="close" />
         </button>
       </header>
-      <div className="p-5">{children}</div>
+      <div className="p-5 max-sm:pb-[calc(1.25rem+env(safe-area-inset-bottom))]">{children}</div>
     </dialog>
   );
 }

@@ -1,23 +1,21 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router';
 import { Button } from '@/components/Button';
 import { Icon } from '@/components/Icon';
 import { LoadingState } from '@/components/states';
 import { api } from '@/lib/api';
 import { useCan, useSession, useSessionContext } from '@/lib/session';
 import { RoleSwitcher } from '@/demo/RoleSwitcher';
-import type { FeatureRoute } from './feature';
-import { features } from './features';
 import { useHouse } from './house';
-
-type NavRoute = FeatureRoute & { nav: NonNullable<FeatureRoute['nav']> };
+import { useMenu, type NavRoute } from './menu';
+import { PageTitle, TabBar } from './MobileNav';
 
 /** Past this many pages, groups fold away and a finder appears. */
 const FEW = 14;
 
-function NavItem({ route, onNavigate }: { route: NavRoute; onNavigate: () => void }) {
+function NavItem({ route, onNavigate }: { route: NavRoute; onNavigate?: () => void }) {
   const { t } = useTranslation();
   return (
     <li>
@@ -26,8 +24,7 @@ function NavItem({ route, onNavigate }: { route: NavRoute; onNavigate: () => voi
         end
         onClick={onNavigate}
         className={({ isActive }) =>
-          // The open page is a tab that joins the paper beside it.
-          `flex min-h-11 items-center gap-3 rounded-l-lg px-3 lg:min-h-10 ${isActive ? 'bg-slate-100 font-semibold text-brand-800 max-lg:rounded-r-lg' : 'text-brand-100 hover:bg-brand-800 hover:text-white'}`
+          `flex min-h-10 items-center gap-3 rounded-lg px-3 ${isActive ? 'bg-brand-100 font-semibold text-brand-900' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'}`
         }
       >
         <Icon name={route.nav.icon} />
@@ -37,57 +34,42 @@ function NavItem({ route, onNavigate }: { route: NavRoute; onNavigate: () => voi
   );
 }
 
-function Sidebar({ onNavigate }: { onNavigate: () => void }) {
+function Sidebar() {
   const { t } = useTranslation();
-  const can = useCan();
   const { pathname } = useLocation();
   const [find, setFind] = useState('');
-  const groups = new Map<string, NavRoute[]>();
-  for (const feature of features)
-    for (const route of feature.routes)
-      if (route.nav && can(route)) {
-        const key = feature.group ?? '';
-        groups.set(key, [...(groups.get(key) ?? []), route as NavRoute]);
-      }
-  const all = [...groups.values()].flat();
+  const { groups, all } = useMenu();
   const wanted = find.trim().toLowerCase();
   const found = all.filter((route) => t(route.nav.label).toLowerCase().includes(wanted));
 
   return (
-    <nav aria-label={t('nav.main')} className="flex flex-col gap-1 py-3 pl-3 max-lg:pr-3">
+    <nav aria-label={t('nav.main')} className="flex flex-col gap-1 p-3">
       {all.length > FEW && (
-        <label className="relative mb-2 block lg:mr-3">
+        <label className="relative mb-2 block">
           <span className="sr-only">{t('nav.find')}</span>
-          <Icon name="search" className="absolute top-3 left-3 size-4 text-brand-200" />
+          <Icon name="search" className="absolute top-3 left-3 size-4 text-slate-500" />
           <input
             type="search"
             value={find}
             onChange={(event) => setFind(event.target.value)}
             placeholder={t('nav.find')}
-            className="min-h-10 w-full rounded-lg bg-brand-950 pr-3 pl-9 text-white placeholder:text-brand-200"
+            className="min-h-10 w-full rounded-lg bg-slate-100 pr-3 pl-9 placeholder:text-slate-600"
           />
         </label>
       )}
       {wanted ? (
         <ul>
           {found.map((route) => (
-            <NavItem
-              key={route.path}
-              route={route}
-              onNavigate={() => {
-                setFind('');
-                onNavigate();
-              }}
-            />
+            <NavItem key={route.path} route={route} onNavigate={() => setFind('')} />
           ))}
-          {!found.length && <li className="px-3 py-2 text-brand-200">{t('nav.noneFound')}</li>}
+          {!found.length && <li className="px-3 py-2 text-slate-600">{t('nav.noneFound')}</li>}
         </ul>
       ) : (
         [...groups].map(([group, routes]) => {
           const list = (
             <ul>
               {routes.map((route) => (
-                <NavItem key={route.path} route={route} onNavigate={onNavigate} />
+                <NavItem key={route.path} route={route} />
               ))}
             </ul>
           );
@@ -95,7 +77,7 @@ function Sidebar({ onNavigate }: { onNavigate: () => void }) {
           if (all.length <= FEW)
             return (
               <div key={group} className="mt-3">
-                <p className="px-3 pb-1 text-sm font-medium text-brand-200">{t(group)}</p>
+                <p className="px-3 pb-1 text-sm font-medium text-slate-500">{t(group)}</p>
                 {list}
               </div>
             );
@@ -103,14 +85,14 @@ function Sidebar({ onNavigate }: { onNavigate: () => void }) {
           return (
             // The key opens the group again when the page inside it changes from elsewhere.
             <details key={`${group}-${current}`} open={current} className="group">
-              <summary className="flex min-h-10 list-none items-center justify-between rounded-lg px-3 font-medium text-brand-100 hover:bg-brand-800 hover:text-white lg:mr-3">
+              <summary className="flex min-h-10 list-none items-center justify-between rounded-lg px-3 font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900">
                 {t(group)}
                 <Icon
                   name="chevron"
-                  className="size-4 transition-transform duration-150 group-open:rotate-90"
+                  className="size-4 text-slate-400 transition-transform duration-150 group-open:rotate-90"
                 />
               </summary>
-              <div className="mb-2 ml-2 border-l border-brand-700 pl-1">{list}</div>
+              <div className="mb-2 ml-2 border-l border-slate-200 pl-1">{list}</div>
             </details>
           );
         })
@@ -151,10 +133,6 @@ export function AppLayout() {
   const session = useSession();
   const { logout, openSchool } = useSessionContext();
   const navigate = useNavigate();
-  const { pathname } = useLocation();
-  // The menu belongs to the page it was opened on, so navigating closes it.
-  const [openOn, setOpenOn] = useState<string | null>(null);
-  const menuOpen = openOn === pathname;
   const signOut = useMutation({ mutationFn: logout });
   const leave = useMutation({
     mutationFn: () => openSchool(null),
@@ -166,16 +144,16 @@ export function AppLayout() {
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[16rem_1fr]">
+      {/* Each page keeps its place, so filtering a list doesn't jump to the top. */}
+      <ScrollRestoration getKey={(location) => location.pathname} />
       <a
         href="#main"
         className="sr-only z-50 rounded-lg bg-white p-3 focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
       >
         {t('nav.skip')}
       </a>
-      <aside
-        className={`${menuOpen ? 'fixed inset-0 z-40 overflow-y-auto' : 'hidden'} bg-brand-900 text-white [scrollbar-color:var(--color-brand-800)_transparent] [scrollbar-width:thin] lg:sticky lg:top-0 lg:block lg:h-dvh lg:overflow-y-auto`}
-      >
-        <div className="flex h-16 items-center justify-between gap-3 px-4">
+      <aside className="hidden border-r border-slate-200 bg-white [scrollbar-color:var(--color-slate-300)_transparent] [scrollbar-width:thin] lg:sticky lg:top-0 lg:block lg:h-dvh lg:overflow-y-auto">
+        <div className="flex h-16 items-center px-4">
           <Link
             to="/"
             className="flex min-w-0 items-center gap-3 rounded font-display text-lg font-semibold"
@@ -183,7 +161,7 @@ export function AppLayout() {
             {session.school?.logo ? (
               <img src={session.school.logo} alt="" className="size-9 rounded object-cover" />
             ) : (
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-l-sm rounded-r-lg bg-white text-brand-800">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-l-sm rounded-r-lg bg-brand-700 text-white">
                 <Icon name="school" />
               </span>
             )}
@@ -191,37 +169,22 @@ export function AppLayout() {
               {session.school?.name ?? t('app.platform')}
             </span>
           </Link>
-          <button
-            type="button"
-            aria-label={t('nav.closeMenu')}
-            onClick={() => setOpenOn(null)}
-            className="flex size-11 items-center justify-center rounded-lg hover:bg-brand-900 lg:hidden"
-          >
-            <Icon name="close" />
-          </button>
         </div>
-        <Sidebar onNavigate={() => setOpenOn(null)} />
+        <Sidebar />
       </aside>
 
       <div className="flex min-w-0 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 sm:gap-3 border-b border-slate-200 bg-white px-4">
-          <button
-            type="button"
-            aria-label={t('nav.openMenu')}
-            aria-expanded={menuOpen}
-            onClick={() => setOpenOn(pathname)}
-            className="flex size-11 items-center justify-center rounded-lg hover:bg-slate-100 lg:hidden"
-          >
-            <Icon name="menu" />
-          </button>
+        <header className="sticky top-0 z-30 flex min-h-14 items-center justify-between gap-1 border-b border-slate-200 bg-white px-4 pt-[env(safe-area-inset-top)] max-lg:pr-2 lg:min-h-16 lg:gap-3">
+          <PageTitle />
           <RoleSwitcher />
-          <div className="flex min-w-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             {isOwner && session.school && (
               <Button
                 small
                 variant="secondary"
                 busy={leave.isPending}
                 onClick={() => leave.mutate()}
+                className="max-lg:hidden"
               >
                 {t('nav.leaveSchool')}
               </Button>
@@ -230,7 +193,7 @@ export function AppLayout() {
             <Link
               to="/profile"
               aria-label={session.user.full_name}
-              className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg px-2 hover:bg-slate-100"
+              className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg px-2 hover:bg-slate-100 max-lg:hidden"
             >
               {session.user.photo ? (
                 <img src={session.user.photo} alt="" className="size-8 rounded-full object-cover" />
@@ -249,7 +212,7 @@ export function AppLayout() {
               variant="ghost"
               busy={signOut.isPending}
               onClick={() => signOut.mutate()}
-              className="whitespace-nowrap"
+              className="whitespace-nowrap max-lg:hidden"
             >
               {t('nav.signOut')}
             </Button>
@@ -263,13 +226,18 @@ export function AppLayout() {
         <main
           id="main"
           tabIndex={-1}
-          className="mx-auto w-full max-w-7xl flex-1 p-4 outline-none lg:px-8 lg:py-8"
+          className="mx-auto w-full max-w-[96rem] flex-1 p-4 pb-[calc(var(--tabbar)+6rem)] outline-none lg:p-8 2xl:px-12"
         >
           <Suspense fallback={<LoadingState />}>
             {/* A different person starts with fresh pages: no open dialogs or half-filled forms. */}
             <Outlet key={session.user.id} />
           </Suspense>
         </main>
+        <TabBar
+          key={session.user.id}
+          onSignOut={() => signOut.mutate()}
+          onLeaveSchool={isOwner && session.school ? () => leave.mutate() : undefined}
+        />
       </div>
     </div>
   );

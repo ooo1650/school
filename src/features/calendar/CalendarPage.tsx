@@ -100,46 +100,52 @@ export default function CalendarPage() {
 
   return (
     <>
-      <PageHeader title={t('nav.calendar')} text={t('calendar.text')}>
-        <div className="flex flex-wrap gap-2">
-          {can({ permission: 'communication.manage' }) && (
-            <FormButton
-              size="normal"
-              label={t('notices.addEvent')}
-              form={eventForm(t, day)}
-              onSubmit={(body) => api.post('/events/', body)}
-            />
-          )}
+      <PageHeader
+        title={t('nav.calendar')}
+        text={t('calendar.text')}
+        action={
           <FormButton
+            floating
             size="normal"
             variant="primary"
             label={t('tasks.add')}
             form={taskForm(t, { date: day })}
             onSubmit={(body) => api.post('/tasks/', body)}
           />
-        </div>
+        }
+      >
+        {can({ permission: 'communication.manage' }) && (
+          <FormButton
+            size="normal"
+            label={t('notices.addEvent')}
+            form={eventForm(t, day)}
+            onSubmit={(body) => api.post('/events/', body)}
+          />
+        )}
       </PageHeader>
 
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
-        <section
-          aria-label={t('nav.calendar')}
-          className="overflow-hidden rounded-xl border border-slate-200 bg-white"
-        >
+        <section aria-label={t('nav.calendar')} className="overflow-hidden card bleed">
           <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
-            <div className="flex flex-wrap items-center gap-1">
+            <div className="flex flex-wrap items-center gap-1 max-sm:w-full">
               {arrow(-1)}
               <h2 aria-live="polite" className="min-w-28 text-center sm:min-w-36 font-semibold">
                 {label}
               </h2>
               {arrow(1)}
-              <Button small variant="ghost" onClick={() => show({ day: today })}>
+              <Button
+                small
+                variant="ghost"
+                className="max-sm:ml-auto"
+                onClick={() => show({ day: today })}
+              >
                 {t('calendar.today')}
               </Button>
             </div>
             <div
               role="group"
               aria-label={t('calendar.viewAs')}
-              className="flex rounded-lg bg-slate-100 p-1"
+              className="flex rounded-xl bg-slate-100 p-1 max-sm:w-full max-sm:*:flex-1"
             >
               {(['month', 'week'] as const).map((name) => (
                 <button
@@ -147,7 +153,7 @@ export default function CalendarPage() {
                   type="button"
                   aria-pressed={view === name}
                   onClick={() => show({ view: name })}
-                  className={`min-h-9 rounded-md px-4 text-sm font-medium ${view === name ? 'bg-white text-brand-800 shadow-sm' : 'text-slate-700 hover:text-slate-900'}`}
+                  className={`min-h-10 rounded-lg px-4 text-sm font-medium ${view === name ? 'bg-white text-brand-800 shadow-sm' : 'text-slate-700 hover:text-slate-900'}`}
                 >
                   {t(`calendar.${name}`)}
                 </button>
@@ -157,7 +163,7 @@ export default function CalendarPage() {
           <div
             role="group"
             aria-label={t('calendar.show')}
-            className="flex flex-wrap gap-x-1 border-b border-slate-200 px-3 pb-2"
+            className="swipe flex gap-x-1 border-b border-slate-200 px-3 pb-2 md:flex-wrap"
           >
             {kinds.map((kind) => {
               const on = !hidden.includes(kind);
@@ -169,7 +175,7 @@ export default function CalendarPage() {
                   onClick={() =>
                     setHidden(on ? [...hidden, kind] : hidden.filter((k) => k !== kind))
                   }
-                  className={`flex min-h-10 items-center gap-2 rounded-lg px-2 text-sm hover:bg-slate-100 ${on ? '' : 'text-slate-600 line-through'}`}
+                  className={`flex min-h-10 shrink-0 items-center gap-2 rounded-lg px-2 text-sm hover:bg-slate-100 ${on ? '' : 'text-slate-600 line-through'}`}
                 >
                   <span
                     className={`size-3 rounded-sm ${on ? KINDS[kind].dot : 'border border-slate-400'}`}

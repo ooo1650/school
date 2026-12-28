@@ -42,8 +42,8 @@ export function ProfilePage() {
   return (
     <>
       <PageHeader title={t('profile.title')} text={user.email} />
-      <div className="grid max-w-5xl items-start gap-6 lg:grid-cols-2">
-        <section className="flex flex-col gap-6 rounded-xl border border-slate-200 bg-white p-5">
+      <div className="grid max-w-5xl items-start gap-6 *:min-w-0 lg:grid-cols-2">
+        <section className="flex flex-col gap-6 card p-5">
           <h2 className="text-lg font-semibold">{t('profile.details')}</h2>
           <ImageUpload
             label={t('profile.photo')}
@@ -68,7 +68,7 @@ export function ProfilePage() {
             onSubmit={save}
           />
         </section>
-        <section className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5">
+        <section className="flex flex-col gap-4 card p-5">
           <h2 className="text-lg font-semibold">{t('profile.changePassword')}</h2>
           <p className="text-slate-600">{t('profile.changePasswordText')}</p>
           <Form

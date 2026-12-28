@@ -15,14 +15,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div
         aria-live="polite"
-        className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-center gap-2"
+        className="pointer-events-none fixed inset-x-4 bottom-[calc(var(--tabbar)+1rem)] z-50 flex flex-col items-center gap-2"
       >
         {toasts.map((toast) => (
           <p
             key={toast.id}
-            className="flex animate-appear items-center gap-2 rounded-lg bg-slate-900 px-4 py-3 text-white shadow-lg"
+            className="flex animate-appear items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 font-medium shadow-lg"
           >
-            <Icon name="check" className="size-4 text-emerald-400" />
+            <Icon name="check" className="size-4 text-emerald-700" />
             {toast.message}
           </p>
         ))}

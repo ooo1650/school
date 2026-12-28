@@ -22,7 +22,7 @@ interface Props<T> {
   actions?: (row: T) => ReactNode;
 }
 
-/** A table on wide screens and a list of cards on phones, from the same markup. */
+/** A table on wide screens and an app-style list on phones, from the same markup. */
 export function DataTable<T extends { id: number }>({
   caption,
   columns,
@@ -47,7 +47,7 @@ export function DataTable<T extends { id: number }>({
                 key={column.key}
                 role="columnheader"
                 aria-sort={sorted ? (descending ? 'descending' : 'ascending') : undefined}
-                className={`bg-brand-50 px-4 py-3 text-sm font-semibold text-brand-900 ${column.numeric ? 'text-right' : ''}`}
+                className={`px-4 py-3 text-sm font-medium text-slate-600 ${column.numeric ? 'text-right' : ''}`}
               >
                 {column.sort && onSort ? (
                   <button
@@ -65,7 +65,7 @@ export function DataTable<T extends { id: number }>({
             );
           })}
           {actions && (
-            <th role="columnheader" className="bg-brand-50 px-4 py-3">
+            <th role="columnheader" className="px-4 py-3">
               <span className="sr-only">{t('table.actions')}</span>
             </th>
           )}
@@ -76,15 +76,15 @@ export function DataTable<T extends { id: number }>({
           <tr
             role="row"
             key={row.id}
-            className="block py-3 transition-colors duration-100 hover:bg-slate-50 md:table-row md:py-0"
+            className="grid grid-cols-2 gap-x-4 gap-y-2.5 px-4 py-3.5 transition-colors duration-100 hover:bg-slate-50 md:table-row md:p-0"
           >
             {columns.map((column, index) => (
               <td
                 role="cell"
                 key={column.key}
-                className={`flex justify-between gap-4 px-4 py-1.5 md:table-cell md:py-3 ${column.numeric ? 'tabular-nums md:text-right' : ''}`}
+                className={`flex min-w-0 flex-col md:table-cell md:px-4 md:py-3 ${index ? '' : 'col-span-2'} ${column.numeric ? 'tabular-nums md:text-right' : ''}`}
               >
-                {/* On phones the first column is the card's title, so it needs no label. */}
+                {/* On phones the first column is the row's title, so it needs no label. */}
                 <span
                   aria-hidden="true"
                   className={`text-sm text-slate-600 md:hidden ${index ? '' : 'hidden'}`}
@@ -92,15 +92,15 @@ export function DataTable<T extends { id: number }>({
                   {column.label}
                 </span>
                 <span
-                  className={`min-w-0 break-words ${index ? 'text-right' : 'w-full text-lg leading-snug font-semibold md:text-base md:font-medium'} ${column.numeric ? '' : 'md:text-left'}`}
+                  className={`min-w-0 break-words ${index ? '' : 'text-lg leading-snug font-semibold md:text-base md:font-medium'} ${column.numeric ? '' : 'md:text-left'}`}
                 >
                   {column.render(row)}
                 </span>
               </td>
             ))}
             {actions && (
-              <td role="cell" className="block px-4 py-1.5 md:table-cell">
-                <div className="flex flex-wrap justify-end gap-1 xl:flex-nowrap">
+              <td role="cell" className="col-span-2 md:table-cell md:px-4 md:py-1.5">
+                <div className="flex flex-wrap items-center gap-1 max-md:-ml-3 md:justify-end xl:flex-nowrap">
                   {actions(row)}
                 </div>
               </td>

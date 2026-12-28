@@ -63,6 +63,8 @@ interface Props<T> {
   }[];
   /** Extra buttons beside the title. */
   headerActions?: ReactNode;
+  /** The main button, when it isn't simply adding a record. Give it `floating`. */
+  mainAction?: ReactNode;
   children?: ReactNode;
 }
 
@@ -96,6 +98,7 @@ export function ResourcePage<T extends { id: number }>({
   rowActions = [],
   viewActions = [],
   headerActions,
+  mainAction,
   children,
 }: Props<T>) {
   const { t } = useTranslation();
@@ -238,19 +241,24 @@ export function ResourcePage<T extends { id: number }>({
 
   return (
     <>
-      <PageHeader title={title} text={text} trail={trail}>
-        <div className="flex flex-wrap gap-2">
-          {headerActions}
-          {canManage && create && (
-            <Button onClick={() => setEditing('new')}>
+      <PageHeader
+        title={title}
+        text={text}
+        trail={trail}
+        action={
+          mainAction ??
+          (canManage && create && (
+            <Button floating onClick={() => setEditing('new')}>
               <Icon name="plus" className="size-4" />
               {addLabel ?? t('action.add')}
             </Button>
-          )}
-        </div>
+          ))
+        }
+      >
+        {headerActions && <div className="flex flex-wrap gap-2">{headerActions}</div>}
       </PageHeader>
       {children}
-      <section className="rounded-xl border border-slate-200 bg-white" aria-busy={query.isFetching}>
+      <section className="card bleed" aria-busy={query.isFetching}>
         {(searchable || filters.length > 0) && (
           <FilterBar
             search={searchable ? (values.search ?? '') : undefined}

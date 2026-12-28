@@ -20,7 +20,9 @@ Import the repository in Vercel and set **Root Directory** to `demo`. The rest i
 
 - Visitors pick a role on the sign-in page. Any password works, because nothing here is private.
 - Switch role with the buttons at the top, or Alt+1 to Alt+7. You stay on the same page if that role
-  may see it. On smaller screens it is a list.
+  may see it. On phones and tablets, tap the role's name in the title bar.
+- On phones it works like an app: tabs at the bottom for what each role opens most (`src/app/menu.ts`),
+  and every other page under Menu. "Add to Home Screen" in the phone's browser opens it full screen.
 - Changes work and stay until the page is reloaded. Notices, events, homework, leave requests,
   payments, invoices and attendance also reach the other roles in the same school. Other changes are
   seen only by the role that made them.
@@ -53,7 +55,8 @@ docker compose exec db dropdb -U school demo_snapshot
 
 This began as a copy of `frontend/`, and has its own look: a colour per role (`src/index.css`,
 `src/app/house.ts`), the exercise book on the dashboard and sign-in page (`src/components/BookCover.tsx`),
-and restyled shared components. The other pages under `src/features/` are unchanged, so they can be
-copied over again, except `auth/LoginPage.tsx`, `dashboard/` and `shared.ts`. Don't overwrite
-`src/demo/`, `src/app/`, `src/components/`, `src/lib/api.ts` or `src/index.css`.
+the app layout on phones (`src/app/MobileNav.tsx`, `src/components/Sheet.tsx`), and restyled shared
+components. Many pages under `src/features/` have small layout changes too, so compare before copying
+one over again. Don't overwrite `src/demo/`, `src/app/`, `src/components/`, `src/lib/api.ts` or
+`src/index.css`.
 # school

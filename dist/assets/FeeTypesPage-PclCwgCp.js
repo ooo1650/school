@@ -1,1 +1,0 @@
-import{gt as e,lt as n}from"./index-BiskdShk.js";import{t}from"./ArchivableNames-DDiChBMK.js";var r=e();function i(){let{t:e}=n();return r.jsx(t,{title:e(`nav.feeTypes`),addLabel:e(`add.feeTypes`),text:e(`fees.typesText`),trail:[e(`nav.feesGroup`)],endpoint:`/fee-types/`,manage:`fees.manage`})}export{i as default};

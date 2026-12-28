@@ -23,7 +23,7 @@ export default function StaffAttendancePage() {
   return (
     <>
       <PageHeader title={t('nav.staffAttendance')} trail={[t('nav.attendanceGroup')]} />
-      <section className="rounded-xl border border-slate-200 bg-white">
+      <section className="card bleed">
         <div className="flex flex-col gap-1 border-b border-slate-200 p-4 sm:pr-[60%]">
           <label htmlFor={id} className="text-sm font-medium">
             {t('field.date')}

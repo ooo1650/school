@@ -14,6 +14,7 @@
   --color-brand-50: oklch(0.97 0.018 195);
   --color-brand-100: oklch(0.93 0.04 195);
   --color-brand-200: oklch(0.87 0.06 197);
+  --color-brand-300: oklch(0.8 0.075 200);
   --color-brand-600: oklch(0.51 0.09 205);
   --color-brand-700: oklch(0.44 0.08 208);
   --color-brand-800: oklch(0.37 0.065 210);
@@ -53,24 +54,25 @@
 [data-house] {
   --house: 262;
   --vivid: 0.15;
-  --color-brand-50: oklch(0.972 calc(var(--vivid) * 0.13) var(--house));
-  --color-brand-100: oklch(0.935 calc(var(--vivid) * 0.28) var(--house));
-  --color-brand-200: oklch(0.86 calc(var(--vivid) * 0.5) var(--house));
-  --color-brand-600: oklch(0.53 calc(var(--vivid) * 1) var(--house));
-  --color-brand-700: oklch(0.45 calc(var(--vivid) * 1) var(--house));
-  --color-brand-800: oklch(0.37 calc(var(--vivid) * 0.85) var(--house));
-  --color-brand-900: oklch(0.285 calc(var(--vivid) * 0.65) var(--house));
-  --color-brand-950: oklch(0.23 calc(var(--vivid) * 0.5) var(--house));
-  --color-slate-50: oklch(0.982 0.004 var(--house));
-  --color-slate-100: oklch(0.962 0.008 var(--house));
-  --color-slate-200: oklch(0.912 0.013 var(--house));
-  --color-slate-300: oklch(0.85 0.018 var(--house));
+  --color-brand-50: oklch(0.98 calc(var(--vivid) * 0.1) var(--house));
+  --color-brand-100: oklch(0.95 calc(var(--vivid) * 0.3) var(--house));
+  --color-brand-200: oklch(0.895 calc(var(--vivid) * 0.5) var(--house));
+  --color-brand-300: oklch(0.81 calc(var(--vivid) * 0.75) var(--house));
+  --color-brand-600: oklch(0.61 calc(var(--vivid) * 1) var(--house));
+  --color-brand-700: oklch(0.53 calc(var(--vivid) * 1) var(--house));
+  --color-brand-800: oklch(0.44 calc(var(--vivid) * 0.85) var(--house));
+  --color-brand-900: oklch(0.35 calc(var(--vivid) * 0.65) var(--house));
+  --color-brand-950: oklch(0.27 calc(var(--vivid) * 0.5) var(--house));
+  --color-slate-50: oklch(0.987 0.003 var(--house));
+  --color-slate-100: oklch(0.97 0.006 var(--house));
+  --color-slate-200: oklch(0.935 0.009 var(--house));
+  --color-slate-300: oklch(0.88 0.014 var(--house));
   --color-slate-400: oklch(0.66 0.03 var(--house));
-  --color-slate-500: oklch(0.54 0.035 var(--house));
-  --color-slate-600: oklch(0.44 0.035 var(--house));
-  --color-slate-700: oklch(0.365 0.035 var(--house));
-  --color-slate-800: oklch(0.28 0.033 var(--house));
-  --color-slate-900: oklch(0.21 0.03 var(--house));
+  --color-slate-500: oklch(0.56 0.03 var(--house));
+  --color-slate-600: oklch(0.47 0.03 var(--house));
+  --color-slate-700: oklch(0.39 0.032 var(--house));
+  --color-slate-800: oklch(0.31 0.033 var(--house));
+  --color-slate-900: oklch(0.24 0.03 var(--house));
 }
 [data-house='teacher'] {
   --house: 155;
@@ -97,6 +99,36 @@
   --vivid: 0.025;
 }
 
+/* Room the phone's tab bar takes at the bottom, so nothing else sits behind it. */
+:root {
+  --tabbar: calc(4rem + env(safe-area-inset-bottom));
+}
+@media (width >= 64rem) {
+  :root {
+    --tabbar: 0px;
+  }
+}
+
+/* White paper on a near-white desk. */
+@utility card {
+  @apply rounded-2xl border border-slate-200 bg-white;
+  box-shadow: 0 1px 3px oklch(0.35 0.03 var(--house) / 0.05);
+}
+/* A list that runs edge to edge on phones, as in an app, and is a card on larger screens. */
+@utility bleed {
+  @media (width < 64rem) {
+    margin-inline: -1rem !important;
+    border-inline: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+}
+/* A row to swipe sideways. The cut-off last item shows there is more. */
+@utility swipe {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
 /* Switching role fades the whole page once. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -109,7 +141,8 @@
     scrollbar-gutter: stable;
   }
   body {
-    @apply bg-slate-100 text-slate-900 antialiased;
+    @apply bg-slate-50 text-slate-900 antialiased;
+    -webkit-tap-highlight-color: transparent;
   }
   h1,
   h2,
@@ -144,6 +177,22 @@
     dialog[open]::backdrop {
       opacity: 0;
     }
+    dialog.sheet[open] {
+      opacity: 1;
+      transform: translateY(100%);
+    }
+  }
+  dialog.sheet {
+    transition: transform 280ms var(--ease-enter);
+  }
+  /* Out of the way faster than it came. */
+  dialog.sheet[data-closing] {
+    transform: translateY(100%);
+    transition: transform 140ms cubic-bezier(0.7, 0, 0.84, 0);
+  }
+  dialog.sheet[data-closing]::backdrop {
+    opacity: 0;
+    transition: opacity 140ms ease-in;
   }
 }
 

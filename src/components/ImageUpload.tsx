@@ -46,14 +46,14 @@ export function ImageUpload({ label, name, url, onChange }: Props) {
         <img
           src={url}
           alt={label}
-          className="size-20 rounded-lg border border-slate-200 object-cover"
+          className="size-20 shrink-0 rounded-lg border border-slate-200 object-cover"
         />
       ) : (
-        <div className="flex size-20 items-center justify-center rounded-lg border border-dashed border-slate-400 text-center text-xs text-slate-600">
+        <div className="flex size-20 shrink-0 items-center justify-center rounded-lg border border-dashed border-slate-400 text-center text-xs text-slate-600">
           {t('form.noImage')}
         </div>
       )}
-      <div className="flex flex-col gap-1">
+      <div className="flex min-w-0 flex-col gap-1">
         <label htmlFor={id} className="font-medium">
           {label}
         </label>

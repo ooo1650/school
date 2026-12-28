@@ -178,7 +178,7 @@ function MarksSheet({ sheet, section }: { sheet: Sheet; section: string }) {
         })}
       </ul>
       {!locked && (
-        <div className="sticky bottom-0 flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 bg-white p-4">
+        <div className="sticky bottom-[var(--tabbar)] flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 bg-white px-4 py-3 lg:rounded-b-2xl">
           {mutation.isError && !serverRows && (
             <p role="alert" className="text-red-700">
               {errorMessage(mutation.error, t('state.errorText'))}
@@ -242,7 +242,7 @@ export default function MarksPage() {
         text={t('exams.marksText')}
         trail={[t('nav.examsGroup')]}
       />
-      <section className="rounded-xl border border-slate-200 bg-white">
+      <section className="card bleed">
         <div className="grid gap-3 border-b border-slate-200 p-4 sm:grid-cols-3">
           <Picker
             label={t('exams.exam')}

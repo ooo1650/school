@@ -8,7 +8,7 @@ interface Props {
 
 export function Panel({ title, actions, children }: Props) {
   return (
-    <section className="rounded-xl border border-slate-200 bg-white">
+    <section className="card">
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-3">
         <h2 className="font-display text-xl font-semibold">{title}</h2>
         {actions && <div className="flex flex-wrap gap-2">{actions}</div>}

@@ -6,7 +6,7 @@ import { itemsOn, KINDS, shortTime, type CalendarItem } from '@/features/calenda
 import { api } from '@/lib/api';
 import { useMoney } from '@/lib/session';
 
-export const cardClass = 'rounded-xl border border-slate-200 bg-white p-5';
+export const cardClass = 'card p-4 lg:p-5';
 
 /** Attendance as the register shows it: one square per student. */
 export function Register({ all, marked, absent }: { all: number; marked: number; absent: number }) {
@@ -36,7 +36,7 @@ export function Register({ all, marked, absent }: { all: number; marked: number;
               index < here
                 ? 'bg-brand-600'
                 : index < marked
-                  ? 'bg-red-600'
+                  ? 'bg-red-400'
                   : 'border border-slate-300 bg-white'
             }`}
           />
@@ -63,7 +63,7 @@ export function FeesBar({ paid, owed, overdue }: { paid: number; owed: number; o
       tone: 'bg-marigold',
       to: '/fees?owing=true',
     },
-    { label: t('card.fees_overdue'), value: overdue, tone: 'bg-red-600', to: '/fees?overdue=true' },
+    { label: t('card.fees_overdue'), value: overdue, tone: 'bg-red-400', to: '/fees?overdue=true' },
   ];
   const total = Math.max(paid + owed, 1);
   return (
@@ -83,7 +83,7 @@ export function FeesBar({ paid, owed, overdue }: { paid: number; owed: number; o
           <div key={label} className="relative flex items-center gap-3 py-2 hover:text-brand-800">
             <span aria-hidden="true" className={`size-3 rounded-[3px] ${tone}`} />
             <dt className="flex-1">{label}</dt>
-            <dd className="font-display text-xl font-semibold tabular-nums">
+            <dd className="font-display text-lg font-semibold tabular-nums lg:text-xl">
               <Link to={to} className="after:absolute after:inset-0">
                 {money(String(value))}
               </Link>

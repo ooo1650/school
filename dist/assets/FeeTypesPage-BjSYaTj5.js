@@ -1,0 +1,1 @@
+import{gt as e,lt as n}from"./index-Bg5H0nS4.js";import{t}from"./ArchivableNames-f_w-iwVB.js";var r=e();function i(){let{t:e}=n();return r.jsx(t,{title:e(`nav.feeTypes`),addLabel:e(`add.feeTypes`),text:e(`fees.typesText`),trail:[e(`nav.feesGroup`)],endpoint:`/fee-types/`,manage:`fees.manage`})}export{i as default};

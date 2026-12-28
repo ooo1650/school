@@ -7,10 +7,10 @@ import { useToast } from '@/components/Toast';
 import { STATUSES, type Sheet, type Status } from './model';
 
 const CHOSEN: Record<Status, string> = {
-  present: 'has-checked:border-emerald-700 has-checked:bg-emerald-700 has-checked:text-white',
-  late: 'has-checked:border-amber-600 has-checked:bg-amber-300 has-checked:text-amber-950',
-  absent: 'has-checked:border-red-700 has-checked:bg-red-700 has-checked:text-white',
-  leave: 'has-checked:border-slate-700 has-checked:bg-slate-700 has-checked:text-white',
+  present: 'has-checked:border-emerald-600 has-checked:bg-emerald-50 has-checked:text-emerald-800',
+  late: 'has-checked:border-amber-600 has-checked:bg-amber-100 has-checked:text-amber-900',
+  absent: 'has-checked:border-red-600 has-checked:bg-red-100 has-checked:text-red-800',
+  leave: 'has-checked:border-slate-600 has-checked:bg-slate-200 has-checked:text-slate-900',
 };
 
 interface Props {
@@ -91,7 +91,7 @@ export function AttendanceSheet({ sheet, save }: Props) {
           </li>
         ))}
       </ul>
-      <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-3 rounded-b-xl border-t border-slate-200 bg-white p-4">
+      <div className="sticky bottom-[var(--tabbar)] flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-slate-200 bg-white px-4 py-3 lg:rounded-b-2xl">
         <p aria-live="polite" className="flex flex-wrap gap-x-4 text-slate-700 tabular-nums">
           {STATUSES.map((status) => (
             <span key={status}>

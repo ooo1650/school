@@ -60,7 +60,7 @@ export function useOptions(source?: OptionSource) {
 }
 
 export const inputClass =
-  'min-h-11 w-full rounded-lg border border-slate-400 bg-white px-3 aria-invalid:border-red-700';
+  'min-h-11 w-full rounded-xl border border-slate-400 bg-white px-3 aria-invalid:border-red-700';
 
 /** One labelled input inside a form. Errors and help are linked for screen readers. */
 export function FormField(field: FieldDef) {

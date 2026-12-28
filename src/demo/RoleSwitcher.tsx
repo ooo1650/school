@@ -1,8 +1,9 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { matchPath, useLocation, useNavigate } from 'react-router';
 import { features } from '@/app/features';
-import { inputClass } from '@/components/fields';
+import { Icon } from '@/components/Icon';
+import { Sheet } from '@/components/Sheet';
 import { canAccess, useSession, useSessionContext } from '@/lib/session';
 import { accounts } from './accounts';
 import { find, open } from './store';
@@ -25,8 +26,8 @@ async function canStay(file: string, pathname: string) {
 /** One click to see the school as someone else. Alt+1 to Alt+7 do the same from the keyboard. */
 export function RoleSwitcher() {
   const { t } = useTranslation();
-  const id = useId();
-  const { user } = useSession();
+  const [choosing, setChoosing] = useState(false);
+  const { user, roles } = useSession();
   const { login } = useSessionContext();
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -41,6 +42,7 @@ export function RoleSwitcher() {
     try {
       const target = (await canStay(account.file, pathname)) ? pathname : '/';
       const change = async () => {
+        setChoosing(false);
         await navigate(target, { replace: target === pathname });
         await login(email, 'demo');
         // Lets the new page draw before the browser fades to it.
@@ -92,37 +94,64 @@ export function RoleSwitcher() {
               onPointerEnter={() => void open(file)}
               onFocus={() => void open(file)}
               onClick={() => void go(email)}
-              className={`flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors duration-100 ${active ? 'bg-brand-700 text-white' : 'text-slate-700 hover:bg-white hover:text-slate-900'}`}
+              className={`flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors duration-100 ${active ? 'bg-white text-brand-800 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
             >
               <span
                 aria-hidden="true"
-                className={`h-3.5 w-2.5 rounded-r-sm rounded-l-[1px] ${active ? 'bg-white' : 'bg-brand-700'}`}
+                className={`h-3.5 w-2.5 rounded-r-sm rounded-l-[1px] ${active ? 'bg-brand-600' : 'bg-brand-300'}`}
               />
               {t(`demo.short.${role}`)}
             </button>
           );
         })}
       </div>
-      <div className="min-w-0 xl:hidden">
-        <label htmlFor={id} className="sr-only">
-          {t('demo.viewAs')}
-        </label>
-        <select
-          id={id}
-          value={shown.some(({ email }) => email === current) ? current : ''}
-          onChange={(event) => void go(event.target.value)}
-          className={`${inputClass} font-medium text-brand-800`}
-        >
-          <option value="" hidden>
-            {t('demo.viewAs')}
-          </option>
-          {shown.map(({ email, role }) => (
-            <option key={email} value={email}>
-              {t(`demo.short.${role}`)}
-            </option>
-          ))}
-        </select>
-      </div>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        aria-label={t('demo.viewingAs', { role: t(`role.${roles[0]}`) })}
+        onClick={() => {
+          setChoosing(true);
+          for (const { file } of shown) void open(file);
+        }}
+        className="group flex min-h-11 shrink-0 items-center xl:hidden"
+      >
+        <span className="flex min-h-9 items-center gap-1.5 rounded-full bg-brand-100 pr-2 pl-3 text-sm font-semibold text-brand-900 group-active:bg-brand-200">
+          {t(`demo.short.${roles[0]}`)}
+          <Icon name="down" className="size-4" />
+        </span>
+      </button>
+      {choosing && (
+        <Sheet title={t('demo.viewAs')} onClose={() => setChoosing(false)}>
+          <ul className="flex flex-col">
+            {shown.map(({ email, role }) => {
+              const active = email === user.email;
+              return (
+                <li key={email} data-house={role}>
+                  <button
+                    type="button"
+                    aria-pressed={active}
+                    aria-busy={email === going}
+                    onClick={() => (active ? setChoosing(false) : void go(email))}
+                    className={`flex min-h-16 w-full items-center gap-4 rounded-2xl px-2 text-left active:bg-brand-100 ${active || email === going ? 'bg-brand-50' : ''}`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="h-11 w-8 shrink-0 rounded-l-xs rounded-r-md border-l-[5px] border-brand-300 bg-brand-100 p-1.5"
+                    >
+                      <span className="block h-2.5 rounded-[2px] bg-white" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-semibold">{t(`demo.short.${role}`)}</span>
+                      <span className="block text-sm text-slate-600">{t(`demo.book.${role}`)}</span>
+                    </span>
+                    {active && <Icon name="check" className="size-5 text-brand-700" />}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </Sheet>
+      )}
     </>
   );
 }
