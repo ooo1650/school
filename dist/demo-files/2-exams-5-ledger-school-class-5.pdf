@@ -1,0 +1,6 @@
+﻿section,roll_no,admission_no,name,English theory,English practical,English grade,Mathematics theory,Mathematics practical,Mathematics grade,Nepali theory,Nepali practical,Nepali grade,Science theory,Science practical,Science grade,total,full_marks,percent,gpa,grade
+Red,1,00006,Firoj Karki,51.00,18.00,B,62.00,19.00,A,73.00,20.00,A+,44.00,21.00,B,308.00,400.00,77.00,3.30,B+
+Red,2,00007,Gita Karki,58.00,19.00,B+,69.00,20.00,A,40.00,21.00,B,51.00,22.00,B+,300.00,400.00,75.00,3.20,B+
+Red,3,00008,Hari Karki,65.00,20.00,A,36.00,21.00,C+,47.00,22.00,B,58.00,23.00,A,292.00,400.00,73.00,3.10,B
+Red,4,00009,Aarav Karki,72.00,21.00,A+,43.00,22.00,B,54.00,23.00,B+,65.00,24.00,A,324.00,400.00,81.00,3.40,B+
+Red,5,00010,Binita Karki,39.00,22.00,B,50.00,23.00,B+,61.00,24.00,A,72.00,14.00,A,305.00,400.00,76.25,3.30,B+

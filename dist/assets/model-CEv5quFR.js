@@ -1,0 +1,1 @@
+var e={endpoint:`/exams/`,label:e=>`${e.name} (${e.academic_year_name})`},t=e=>e.includes(`.`)?e.replace(/\.?0+$/,``):e;export{t as n,e as t};

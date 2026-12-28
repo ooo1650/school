@@ -1,0 +1,11 @@
+﻿section,roll_no,admission_no,name,English theory,English practical,English grade,Mathematics theory,Mathematics practical,Mathematics grade,Nepali theory,Nepali practical,Nepali grade,Science theory,Science practical,Science grade,total,full_marks,percent,gpa,grade
+A,1,00021,Ekta Tamang,66.00,14.00,A,37.00,15.00,C+,48.00,16.00,B,59.00,17.00,B+,272.00,400.00,68.00,3.00,B
+A,2,00022,Firoj Tamang,73.00,15.00,A,44.00,16.00,B,55.00,17.00,B+,66.00,18.00,A,304.00,400.00,76.00,3.30,B+
+A,3,00023,Gita Tamang,40.00,16.00,C+,51.00,17.00,B,62.00,18.00,A,73.00,19.00,A+,296.00,400.00,74.00,3.20,B+
+A,4,00024,Hari Tamang,47.00,17.00,B,58.00,18.00,B+,69.00,19.00,A,40.00,20.00,B,288.00,400.00,72.00,3.10,B
+A,5,00025,Aarav Tamang,54.00,18.00,B+,65.00,19.00,A,36.00,20.00,C+,47.00,21.00,B,280.00,400.00,70.00,3.00,B
+B,1,00026,Binita Adhikari,61.00,19.00,A,72.00,20.00,A+,43.00,21.00,B,54.00,22.00,B+,312.00,400.00,78.00,3.40,B+
+B,2,00027,Chandra Adhikari,68.00,20.00,A,39.00,21.00,B,50.00,22.00,B+,61.00,23.00,A,304.00,400.00,76.00,3.30,B+
+B,3,00028,Deepa Adhikari,35.00,21.00,C+,46.00,22.00,B,57.00,23.00,A,68.00,24.00,A+,296.00,400.00,74.00,3.20,B+
+B,4,00029,Ekta Adhikari,42.00,22.00,B,53.00,23.00,B+,64.00,24.00,A,35.00,14.00,C,277.00,400.00,69.25,2.90,B
+B,5,00030,Firoj Adhikari,49.00,23.00,B+,60.00,24.00,A,71.00,14.00,A,42.00,15.00,C+,298.00,400.00,74.50,3.20,B+

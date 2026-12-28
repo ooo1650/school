@@ -1,0 +1,155 @@
+@import 'tailwindcss';
+/* Mukta covers Latin and Devanagari in one design, so Nepali names sit well beside English. */
+@import '@fontsource/mukta/400.css';
+@import '@fontsource/mukta/500.css';
+@import '@fontsource/mukta/600.css';
+/* Baloo 2 is Mukta's rounder sister, also with Devanagari. Headings and large figures only. */
+@import '@fontsource/baloo-2/600.css';
+@import '@fontsource/baloo-2/700.css';
+
+@theme {
+  --font-display: 'Baloo 2', 'Mukta', ui-sans-serif, sans-serif;
+  --color-marigold: oklch(0.8 0.155 78);
+  --font-sans: 'Mukta', ui-sans-serif, system-ui, sans-serif;
+  --color-brand-50: oklch(0.97 0.018 195);
+  --color-brand-100: oklch(0.93 0.04 195);
+  --color-brand-200: oklch(0.87 0.06 197);
+  --color-brand-600: oklch(0.51 0.09 205);
+  --color-brand-700: oklch(0.44 0.08 208);
+  --color-brand-800: oklch(0.37 0.065 210);
+  --color-brand-900: oklch(0.27 0.045 213);
+  --color-brand-950: oklch(0.21 0.035 215);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-appear: appear 160ms var(--ease-enter);
+  --animate-late: late 0ms 300ms both;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  /* Quick loads finish before this shows, so nothing flashes. */
+  @keyframes late {
+    from {
+      visibility: hidden;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+}
+
+/*
+ * The palette is worked out from one hue per role, so a role changes the colour of everything at
+ * once. Lightness is the same for all of them, which keeps text equally readable in each.
+ */
+:root,
+[data-house] {
+  --house: 262;
+  --vivid: 0.15;
+  --color-brand-50: oklch(0.972 calc(var(--vivid) * 0.13) var(--house));
+  --color-brand-100: oklch(0.935 calc(var(--vivid) * 0.28) var(--house));
+  --color-brand-200: oklch(0.86 calc(var(--vivid) * 0.5) var(--house));
+  --color-brand-600: oklch(0.53 calc(var(--vivid) * 1) var(--house));
+  --color-brand-700: oklch(0.45 calc(var(--vivid) * 1) var(--house));
+  --color-brand-800: oklch(0.37 calc(var(--vivid) * 0.85) var(--house));
+  --color-brand-900: oklch(0.285 calc(var(--vivid) * 0.65) var(--house));
+  --color-brand-950: oklch(0.23 calc(var(--vivid) * 0.5) var(--house));
+  --color-slate-50: oklch(0.982 0.004 var(--house));
+  --color-slate-100: oklch(0.962 0.008 var(--house));
+  --color-slate-200: oklch(0.912 0.013 var(--house));
+  --color-slate-300: oklch(0.85 0.018 var(--house));
+  --color-slate-400: oklch(0.66 0.03 var(--house));
+  --color-slate-500: oklch(0.54 0.035 var(--house));
+  --color-slate-600: oklch(0.44 0.035 var(--house));
+  --color-slate-700: oklch(0.365 0.035 var(--house));
+  --color-slate-800: oklch(0.28 0.033 var(--house));
+  --color-slate-900: oklch(0.21 0.03 var(--house));
+}
+[data-house='teacher'] {
+  --house: 155;
+  --vivid: 0.11;
+}
+[data-house='accountant'] {
+  --house: 45;
+  --vivid: 0.13;
+}
+[data-house='librarian'] {
+  --house: 335;
+  --vivid: 0.13;
+}
+[data-house='student'] {
+  --house: 215;
+  --vivid: 0.1;
+}
+[data-house='parent'] {
+  --house: 300;
+  --vivid: 0.14;
+}
+[data-house='super_admin'] {
+  --house: 262;
+  --vivid: 0.025;
+}
+
+/* Switching role fades the whole page once. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+
+@layer base {
+  /* Keeps the page from shifting when a scrollbar comes and goes. */
+  html {
+    scrollbar-gutter: stable;
+  }
+  body {
+    @apply bg-slate-100 text-slate-900 antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  ::selection {
+    @apply bg-brand-200;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+  /* Dialogs rise into place: from the bottom edge on phones, slightly on larger screens. */
+  dialog {
+    transition:
+      opacity 200ms var(--ease-enter),
+      transform 200ms var(--ease-enter);
+  }
+  dialog::backdrop {
+    transition: opacity 200ms ease-out;
+  }
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

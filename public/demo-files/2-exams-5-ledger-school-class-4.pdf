@@ -1,0 +1,6 @@
+﻿section,roll_no,admission_no,name,English theory,English practical,English grade,Mathematics theory,Mathematics practical,Mathematics grade,Nepali theory,Nepali practical,Nepali grade,Science theory,Science practical,Science grade,total,full_marks,percent,gpa,grade
+Red,1,00001,Aarav Gurung,56.00,24.00,A,67.00,14.00,A,38.00,15.00,C+,49.00,16.00,B,279.00,400.00,69.75,3.10,B
+Red,2,00002,Binita Gurung,63.00,14.00,B+,34.00,15.00,C,45.00,16.00,B,56.00,17.00,B+,260.00,400.00,65.00,2.80,B
+Red,3,00003,Chandra Gurung,70.00,15.00,A,41.00,16.00,C+,52.00,17.00,B,63.00,18.00,A,292.00,400.00,73.00,3.10,B
+Red,4,00004,Deepa Gurung,37.00,16.00,C+,48.00,17.00,B,59.00,18.00,B+,70.00,19.00,A,284.00,400.00,71.00,3.00,B
+Red,5,00005,Ekta Gurung,44.00,17.00,B,55.00,18.00,B+,66.00,19.00,A,37.00,20.00,C+,276.00,400.00,69.00,3.00,B

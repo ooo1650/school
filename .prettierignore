@@ -1,0 +1,4 @@
+dist
+src/demo/data
+public/demo-files
+package-lock.json
